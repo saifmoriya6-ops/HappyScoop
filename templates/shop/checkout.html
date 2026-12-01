@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}<div class="form-card wide"><h1>Checkout</h1><h3>Order total: ₹{{ total }}</h3><form method="post">{% csrf_token %}
+<label>Full name</label><input name="full_name" value="{{ user.get_full_name }}" required><label>Mobile number</label><input name="phone" value="{{ user.profile.phone }}" required><label>Delivery address</label><textarea name="address" required></textarea>
+<label>Payment method</label><select name="payment_method"><option value="cod">Cash on Delivery</option><option value="online_demo">Online Payment (Demo only)</option></select><p class="muted">Online payment is only a demonstration selection; no money is charged.</p><button class="button">Place order</button></form></div>{% endblock %}

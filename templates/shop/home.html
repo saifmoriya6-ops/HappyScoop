@@ -1,0 +1,130 @@
+
+{% extends 'base.html' %}
+{% block title %}HAPPYSCOOP | Pure Joy in Every Scoop{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO HAPPYSCOOP</p>
+
+        <h1>
+            Happiness is<br>
+            <span>Just One Scoop Away!</span>
+        </h1>
+
+        <p>
+            Discover delicious ice creams, creamy classics,
+            fruity flavors and beautiful ice cream cakes.
+            Every scoop brings a little more happiness!
+        </p>
+
+        <a class="button" href="{% url 'products' %}">
+            Explore Ice Creams →
+        </a>
+    </div>
+
+    <div class="hero-art">
+        🍨
+        <div>🍓 🍦 🍫</div>
+        <p class="muted">Pure joy in every scoop!</p>
+    </div>
+</section>
+
+
+<section class="home-categories">
+    <h2>Explore Our Categories</h2>
+    <p class="muted">Find your favorite frozen treats.</p>
+
+    <div class="category-grid">
+        {% for c in categories %}
+            <a class="category-card"
+               href="{% url 'products' %}?category={{ c.id }}">
+
+                {% if 'cup' in c.name|lower %}
+                    <div class="category-icon">🍨</div>
+                {% elif 'cone' in c.name|lower %}
+                    <div class="category-icon">🍦</div>
+                {% elif 'kulfi' in c.name|lower %}
+                    <div class="category-icon">🍧</div>
+                {% elif 'cake' in c.name|lower %}
+                    <div class="category-icon">🎂</div>
+                {% else %}
+                    <div class="category-icon">🍨</div>
+                {% endif %}
+
+                <h3>{{ c.name }}</h3>
+                <span>Explore Now →</span>
+            </a>
+        {% empty %}
+            <p>Add categories from Admin.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-products">
+    <div class="split">
+        <div>
+            <h2>Our Delicious Scoops</h2>
+            <p class="muted">Made to make your day sweeter.</p>
+        </div>
+
+        <a href="{% url 'products' %}" class="button">
+            View All Products →
+        </a>
+    </div>
+
+    <div class="product-grid">
+        {% for p in featured %}
+            <article class="product-card">
+
+                <a href="{% url 'product_detail' p.id %}">
+                    {% if p.image %}
+                        <img src="{{ p.image.url }}" alt="{{ p.name }}">
+                    {% else %}
+                        <div class="placeholder">🍦</div>
+                    {% endif %}
+                </a>
+
+                <div class="card-body">
+                    <small>{{ p.category.name }}</small>
+
+                    <h3>
+                        <a href="{% url 'product_detail' p.id %}">
+                            {{ p.name }}
+                        </a>
+                    </h3>
+
+                    <h3>₹{{ p.price }}</h3>
+
+                    <form method="post"
+                          action="{% url 'add_to_cart' p.id %}">
+                        {% csrf_token %}
+
+                        <button class="button"
+                            {% if p.stock == 0 %}disabled{% endif %}>
+                            Add to Cart
+                        </button>
+                    </form>
+                </div>
+            </article>
+
+        {% empty %}
+            <p>No products yet. Add some from Django Admin.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-message">
+    <h2>Pure Joy in Every Scoop!</h2>
+    <p>
+        From classic chocolate to fruity mango,
+        discover a flavor for every mood.
+    </p>
+
+    <a href="{% url 'products' %}" class="button">
+        Order Your Favorite
+    </a>
+</section>
+
+{% endblock %}
